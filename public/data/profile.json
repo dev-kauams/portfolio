@@ -1,0 +1,21 @@
+{
+  "login": "dev-kauams",
+  "name": "Kauã MS",
+  "avatar_url": "https://github.com/dev-kauams.png",
+  "html_url": "https://github.com/dev-kauams",
+  "bio": "Desenvolvedor Full Stack focado em interfaces criativas, performance web e arquitetura limpa.",
+  "location": "Brasil",
+  "blog": "https://github.com/dev-kauams",
+  "public_repos": 12,
+  "followers": 24,
+  "following": 18,
+  "company": null,
+  "summary": "Construo aplicações web modernas com TypeScript, React e Node.js, combinando engenharia sólida com experiências interativas memoráveis.",
+  "socials": {
+    "github": "https://github.com/dev-kauams",
+    "linkedin": "https://linkedin.com/in/dev-kauams",
+    "email": "contato@kauams.dev",
+    "website": "https://github.com/dev-kauams",
+    "twitter": "https://x.com/dev_kauams"
+  }
+}

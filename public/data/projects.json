@@ -1,0 +1,43 @@
+{
+  "repos": [
+    {
+      "id": 1,
+      "name": "terminal-ascii-portfolio",
+      "full_name": "dev-kauams/terminal-ascii-portfolio",
+      "html_url": "https://github.com/dev-kauams",
+      "homepage": null,
+      "description": "Portfólio interativo em estilo terminal Linux CRT com motor pixel-to-ASCII e animações GSAP.",
+      "language": "TypeScript",
+      "stargazers_count": 14,
+      "forks_count": 2,
+      "topics": ["react", "typescript", "gsap", "ascii", "tailwindcss"],
+      "updated_at": "2026-03-10T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "fullstack-task-engine",
+      "full_name": "dev-kauams/fullstack-task-engine",
+      "html_url": "https://github.com/dev-kauams",
+      "homepage": null,
+      "description": "API REST e dashboard em tempo real para gerenciamento de fluxos e sprints.",
+      "language": "TypeScript",
+      "stargazers_count": 9,
+      "forks_count": 1,
+      "topics": ["nodejs", "prisma", "postgresql", "react"],
+      "updated_at": "2026-02-18T18:30:00Z"
+    },
+    {
+      "id": 3,
+      "name": "cli-dev-toolkit",
+      "full_name": "dev-kauams/cli-dev-toolkit",
+      "html_url": "https://github.com/dev-kauams",
+      "homepage": null,
+      "description": "Coleção de utilitários CLI em Node.js para automação de boilerplate e diagnósticos.",
+      "language": "JavaScript",
+      "stargazers_count": 7,
+      "forks_count": 0,
+      "topics": ["cli", "nodejs", "automation", "linux"],
+      "updated_at": "2026-01-25T09:15:00Z"
+    }
+  ]
+}

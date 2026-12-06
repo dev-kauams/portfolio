@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "category": "Frontend",
+      "items": [
+        { "name": "React / Next.js", "level": 92 },
+        { "name": "TypeScript", "level": 90 },
+        { "name": "Tailwind CSS / CSS3", "level": 94 },
+        { "name": "GSAP / Canvas / UI Motion", "level": 84 }
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        { "name": "Node.js / Express / Fastify", "level": 85 },
+        { "name": "PostgreSQL / SQL", "level": 80 },
+        { "name": "REST APIs & Auth (JWT/OAuth)", "level": 86 },
+        { "name": "Docker / Linux CLI", "level": 78 }
+      ]
+    },
+    {
+      "category": "Ferramentas",
+      "items": [
+        { "name": "Git / GitHub Actions", "level": 90 },
+        { "name": "Vite / Webpack", "level": 88 },
+        { "name": "Figma / Design Systems", "level": 80 },
+        { "name": "Vitest / Testing Library", "level": 76 }
+      ]
+    }
+  ]
+}
