@@ -31,13 +31,30 @@ export const ICON_BY_CONTACT: Record<string, string> = {
   linkedin: 'network',
   email: 'mail',
   twitter: 'bird',
+  website: 'globe',
 };
 
-/** Banner do topo (hero). */
+/** Banner do topo (hero) — versão desktop. */
 export const ASCII_BANNER: readonly string[] = [
   '+--------------------------------------------------+',
   '|  K A U A M S   //   TERMINAL PORTFOLIO   //  v1  |',
   '+--------------------------------------------------+',
+];
+
+/** Banner do topo — versão compacta para telas estreitas. */
+export const ASCII_BANNER_COMPACT: readonly string[] = [
+  '+--------------------------+',
+  '| KAUAMS // TERMINAL v1    |',
+  '+--------------------------+',
+];
+
+/** Assinatura ASCII do autor. */
+export const ASCII_SIGNATURE: readonly string[] = [
+  '  __  __              _    ',
+  ' |  \\/  | ___  __ _ (_) __ ',
+  ' | |\\/| |/ _ \\/ _` | |/ _ \\',
+  ' | |  | |  __/ (_| | | (_) |',
+  ' |_|  |_|\\___|\\__,_|_|\\___/ ',
 ];
 
 /** Figura de apoio na seção "sobre". */
@@ -54,3 +71,6 @@ export const ASCII_DESK: readonly string[] = [
 
 /** Divisores entre seções. */
 export const ASCII_DIVIDER = '--o--o--o------------------------------------------------o--o--o--';
+
+/** Divisor curto (seções internas de modais e cartões). */
+export const ASCII_DIVIDER_SHORT = '--o----o----o----o----o--';

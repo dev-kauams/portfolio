@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { loadProjectFiles } from '../services/projectFiles';
 import type { ProjectFilesData } from '../types/terminal';
@@ -16,9 +16,9 @@ interface BootFileItem {
 }
 
 const BOOT_HEADER = [
-  { status: 'INFO', text: 'Linux kernel 6.8.0-kauams-crt #1 SMP PREEMPT_DYNAMIC' },
-  { status: ' OK ', text: 'Initializing phosphor framebuffer (tty1)...' },
-  { status: ' OK ', text: 'Mounting ASCII pixel renderer...' },
+  { status: 'INFO', text: 'INITIALIZING KAUAMS PORTFOLIO...' },
+  { status: ' OK ', text: 'Loading visual environment' },
+  { status: ' OK ', text: 'Initializing ASCII renderer' },
 ];
 
 function formatBytes(bytes: number): string {
@@ -32,14 +32,25 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
   const reducedMotion = useReducedMotion();
   const [files, setFiles] = useState<BootFileItem[]>([]);
   const [progress, setProgress] = useState(0);
+  const [ready, setReady] = useState(false);
+  const skipRef = useRef(false);
+  const mountedRef = useRef(true);
+
+  // Pular o boot entra na interface com os fallbacks; os dados curados chegam
+  // assim que o fetch termina e substituem o fallback.
+  const skip = useCallback(() => {
+    if (skipRef.current) return;
+    skipRef.current = true;
+    onComplete(null);
+  }, [onComplete]);
 
   useEffect(() => {
-    let active = true;
+    mountedRef.current = true;
 
     const run = async () => {
       try {
         const data = await loadProjectFiles((p) => {
-          if (!active) return;
+          if (!mountedRef.current) return;
           setFiles((prev) => {
             const next = prev.filter((f) => f.path !== p.path);
             next.push({ path: p.path, status: 'done', bytes: p.bytes });
@@ -47,14 +58,26 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
           });
           setProgress(Math.round((p.index / p.total) * 100));
         });
-        if (!active) return;
-        window.setTimeout(() => onComplete(data), reducedMotion ? 150 : 450);
+
+        if (skipRef.current) {
+          // O "skip" já entrou na interface com os fallbacks; a curadoria entra agora,
+          // mesmo com o boot já desmontado (o callback vive no App).
+          onComplete(data);
+          return;
+        }
+
+        if (!mountedRef.current) return;
+
+        setReady(true);
+        window.setTimeout(() => onComplete(data), reducedMotion ? 120 : 320);
       } catch {
-        if (!active) return;
+        if (!mountedRef.current) return;
         setFiles((prev) =>
           prev.map((f) => (f.status === 'loading' ? { ...f, status: 'error' } : f))
         );
-        window.setTimeout(() => onComplete(null), reducedMotion ? 150 : 450);
+        setReady(true);
+        // Falha nos JSONs não prende a inicialização: o App entra com os fallbacks.
+        window.setTimeout(() => onComplete(null), reducedMotion ? 120 : 320);
       }
     };
 
@@ -68,9 +91,20 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
     void run();
 
     return () => {
-      active = false;
+      mountedRef.current = false;
     };
   }, [onComplete, reducedMotion]);
+
+  // Qualquer tecla ou clique pula a sequência de inicialização.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab' || event.metaKey || event.ctrlKey || event.altKey) return;
+      skip();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [skip]);
 
   useEffect(() => {
     if (!containerRef.current || reducedMotion) return;
@@ -120,6 +154,7 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Carregando arquivos do projeto"
+      onClick={skip}
       className="relative flex h-full w-full flex-col justify-start bg-transparent p-5 sm:p-8 text-xs sm:text-sm text-crt-fg"
     >
       <div className="space-y-1.5 max-w-3xl">
@@ -164,6 +199,16 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
 
         <div data-boot-line className="pt-2 text-crt-dim">
           {renderAsciiProgressBar(progress, 24)} {progress}%
+        </div>
+
+        {ready && (
+          <div data-boot-line className="pt-2 font-bold text-crt-accent">
+            SYSTEM READY.
+          </div>
+        )}
+
+        <div data-boot-line className="pt-3 text-[10px] uppercase tracking-[0.2em] text-crt-dim">
+          pressione qualquer tecla ou clique para pular
         </div>
       </div>
 

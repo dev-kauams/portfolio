@@ -14,7 +14,7 @@ export function CrtCard({ payload, onClose }: CrtCardProps) {
   const title =
     payload.type === 'whoami'
       ? `WHOAMI :: @${payload.profile.login}`
-      : `REPO :: ${payload.repo.name}`;
+      : `REPO :: ${payload.repo.title}`;
 
   // A key força a animação de abertura de novo ao trocar de cartão com a janela já aberta.
   const key = payload.type === 'whoami' ? 'whoami' : `repo-${payload.repo.id}`;
@@ -72,16 +72,20 @@ export function CrtCard({ payload, onClose }: CrtCardProps) {
             >
               <div>
                 <div className="text-crt-accent font-bold text-sm">
-                  {payload.profile.public_repos}
+                  {payload.profile.public_repos ?? '—'}
                 </div>
                 <div className="text-crt-dim">repos</div>
               </div>
               <div>
-                <div className="text-crt-accent font-bold text-sm">{payload.profile.followers}</div>
+                <div className="text-crt-accent font-bold text-sm">
+                  {payload.profile.followers ?? '—'}
+                </div>
                 <div className="text-crt-dim">followers</div>
               </div>
               <div>
-                <div className="text-crt-accent font-bold text-sm">{payload.profile.following}</div>
+                <div className="text-crt-accent font-bold text-sm">
+                  {payload.profile.following ?? '—'}
+                </div>
                 <div className="text-crt-dim">following</div>
               </div>
             </div>
@@ -117,45 +121,80 @@ export function CrtCard({ payload, onClose }: CrtCardProps) {
             <span className="border border-crt-border px-2 py-0.5 text-crt-accent">
               {payload.repo.language || 'Multi-stack'}
             </span>
-            <span>★ {payload.repo.stargazers_count} stars</span>
-            <span>⑂ {payload.repo.forks_count} forks</span>
-            <span>
-              atualizado em {new Date(payload.repo.updated_at).toLocaleDateString('pt-BR')}
-            </span>
+            {payload.repo.stargazers_count !== null && (
+              <span>★ {payload.repo.stargazers_count} stars</span>
+            )}
+            {payload.repo.forks_count !== null && <span>⑂ {payload.repo.forks_count} forks</span>}
+            {payload.repo.updated_at && (
+              <span>
+                atualizado em {new Date(payload.repo.updated_at).toLocaleDateString('pt-BR')}
+              </span>
+            )}
           </div>
 
           <p data-stagger className="leading-relaxed text-crt-fg">
             {payload.repo.description}
           </p>
 
-          {payload.repo.topics.length > 0 && (
+          {payload.repo.problem && (
+            <p
+              data-stagger
+              className="border-l-2 border-crt-border pl-3 leading-relaxed text-crt-dim"
+            >
+              {payload.repo.problem}
+            </p>
+          )}
+
+          {payload.repo.features.length > 0 && (
             <div data-stagger className="space-y-1.5">
-              <div className="text-xs uppercase tracking-wider text-crt-dim">Stack / Tópicos:</div>
+              <div className="text-xs uppercase tracking-wider text-crt-dim">Funcionalidades:</div>
+              <ul className="space-y-1">
+                {payload.repo.features.map((feature) => (
+                  <li key={feature} className="flex items-baseline gap-2 text-crt-fg/90">
+                    <span aria-hidden="true" className="text-crt-dim">
+                      ├──
+                    </span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {payload.repo.stack.length > 0 && (
+            <div data-stagger className="space-y-1.5">
+              <div className="text-xs uppercase tracking-wider text-crt-dim">Stack:</div>
               <div className="flex flex-wrap gap-2">
-                {payload.repo.topics.map((topic) => (
+                {payload.repo.stack.map((tech) => (
                   <span
-                    key={topic}
+                    key={tech}
                     className="border border-crt-border bg-crt-bg px-2 py-0.5 text-xs text-crt-fg"
                   >
-                    #{topic}
+                    {tech}
                   </span>
                 ))}
               </div>
             </div>
           )}
 
+          {payload.repo.role && (
+            <div data-stagger className="text-xs uppercase tracking-wider text-crt-dim">
+              Papel: <span className="text-crt-fg">{payload.repo.role}</span>
+            </div>
+          )}
+
           <div data-stagger className="flex flex-wrap gap-3 pt-2 border-t border-crt-border">
             <a
-              href={payload.repo.html_url}
+              href={payload.repo.url}
               target="_blank"
               rel="noreferrer"
               className="border border-crt-fg px-3.5 py-1.5 text-xs font-bold transition-colors hover:bg-crt-fg hover:text-crt-bg"
             >
               [CÓDIGO FONTE ↗]
             </a>
-            {payload.repo.homepage && (
+            {(payload.repo.demo || payload.repo.homepage) && (
               <a
-                href={payload.repo.homepage}
+                href={payload.repo.demo || payload.repo.homepage || payload.repo.url}
                 target="_blank"
                 rel="noreferrer"
                 className="border border-crt-accent px-3.5 py-1.5 text-xs font-bold text-crt-accent transition-colors hover:bg-crt-accent hover:text-crt-bg"

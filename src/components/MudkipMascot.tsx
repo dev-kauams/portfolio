@@ -12,9 +12,11 @@ interface MudkipMascotProps {
   visible: boolean;
   collapsed: boolean;
   onTriggerHelp: () => void;
+  /** Fecha o mascote definitivamente (opcional). */
+  onDismiss?: () => void;
 }
 
-export function MudkipMascot({ visible, collapsed, onTriggerHelp }: MudkipMascotProps) {
+export function MudkipMascot({ visible, collapsed, onTriggerHelp, onDismiss }: MudkipMascotProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const prefixRef = useRef<HTMLSpanElement | null>(null);
   const helpBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -120,6 +122,17 @@ export function MudkipMascot({ visible, collapsed, onTriggerHelp }: MudkipMascot
           {'                               '}▼
         </div>
       </div>
+
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          aria-label="Dispensar o mascote"
+          className="absolute -top-1 -left-1 z-10 border border-crt-border bg-crt-surface px-1 text-[10px] leading-none text-crt-dim transition-colors hover:border-crt-fg hover:text-crt-accent"
+        >
+          ×
+        </button>
+      )}
 
       <button
         type="button"

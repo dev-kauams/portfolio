@@ -63,12 +63,7 @@ interface AsciiIconProps {
 }
 
 /** Ícone Lucide pelo nome. */
-export function AsciiIcon({
-  name,
-  className = '',
-  size = 14,
-  label,
-}: AsciiIconProps) {
+export function AsciiIcon({ name, className = '', size = 14, label }: AsciiIconProps) {
   const Icon = ICONS[name] ?? Box;
 
   return (

@@ -13,6 +13,10 @@ interface AsciiImageProps {
   label: string;
   className?: string;
   animateReveal?: boolean;
+  /** Perfil de qualidade da conversão. */
+  profile?: 'low' | 'medium' | 'high' | 'custom';
+  /** Arte puramente decorativa: removida da árvore de acessibilidade. */
+  decorative?: boolean;
 }
 
 export function AsciiImage({
@@ -24,6 +28,8 @@ export function AsciiImage({
   label,
   className = '',
   animateReveal = true,
+  profile = 'medium',
+  decorative = false,
 }: AsciiImageProps) {
   const [matrix, setMatrix] = useState<AsciiMatrix>(fallbackMatrix);
   const preRef = useRef<HTMLPreElement | null>(null);
@@ -37,7 +43,7 @@ export function AsciiImage({
       return;
     }
 
-    imageToAscii(src, { cols, colored, invert })
+    imageToAscii(src, { cols, colored, invert, profile })
       .then((result) => {
         if (active && result.length > 0) {
           setMatrix(result);
@@ -52,7 +58,7 @@ export function AsciiImage({
     return () => {
       active = false;
     };
-  }, [src, cols, colored, invert, fallbackMatrix]);
+  }, [src, cols, colored, invert, profile, fallbackMatrix]);
 
   useEffect(() => {
     if (!animateReveal || reducedMotion || !preRef.current) return;
@@ -78,7 +84,12 @@ export function AsciiImage({
   }, [matrix, animateReveal, reducedMotion]);
 
   return (
-    <div role="img" aria-label={label} className={`inline-block select-none ${className}`}>
+    <div
+      role={decorative ? 'presentation' : 'img'}
+      aria-hidden={decorative ? 'true' : undefined}
+      aria-label={decorative ? undefined : label}
+      className={`inline-block select-none ${className}`}
+    >
       <pre
         ref={preRef}
         aria-hidden="true"

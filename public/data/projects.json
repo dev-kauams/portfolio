@@ -1,43 +1,107 @@
 {
-  "repos": [
+  "projects": [
     {
-      "id": 1,
-      "name": "terminal-ascii-portfolio",
-      "full_name": "dev-kauams/terminal-ascii-portfolio",
-      "html_url": "https://github.com/dev-kauams",
-      "homepage": null,
-      "description": "Portfólio interativo em estilo terminal Linux CRT com motor pixel-to-ASCII e animações GSAP.",
-      "language": "TypeScript",
-      "stargazers_count": 14,
-      "forks_count": 2,
-      "topics": ["react", "typescript", "gsap", "ascii", "tailwindcss"],
-      "updated_at": "2026-03-10T12:00:00Z"
+      "repo": "portfolio",
+      "title": "Portfólio Terminal ASCII",
+      "description": "Portfólio em página única no formato de terminal Linux: boot simulado, hub navegável, comandos próprios e arte ASCII convertida de imagens em tempo de execução.",
+      "problem": "Apresentar trabalho e projetos com identidade própria sem depender de imagens oficiais, frameworks pesados ou backend.",
+      "features": [
+        "Terminal simulado com 16 comandos, histórico persistente e autocomplete por TAB",
+        "Conversão de imagem em ASCII via Canvas 2D, com dithering Floyd-Steinberg e cache",
+        "Fundo em Canvas com campo de densidade e fallback estático",
+        "Hub navegável com âncoras para sobre, projetos, skills e contato",
+        "Curadoria local de dados com enriquecimento opcional pela API do GitHub"
+      ],
+      "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Canvas 2D"],
+      "role": "Projeto autoral: conceito, direção visual, interface e implementação.",
+      "url": "https://github.com/dev-kauams/portfolio",
+      "demo": "https://dev-kauams.github.io/portfolio",
+      "featured": true
     },
     {
-      "id": 2,
-      "name": "fullstack-task-engine",
-      "full_name": "dev-kauams/fullstack-task-engine",
-      "html_url": "https://github.com/dev-kauams",
-      "homepage": null,
-      "description": "API REST e dashboard em tempo real para gerenciamento de fluxos e sprints.",
-      "language": "TypeScript",
-      "stargazers_count": 9,
-      "forks_count": 1,
-      "topics": ["nodejs", "prisma", "postgresql", "react"],
-      "updated_at": "2026-02-18T18:30:00Z"
+      "repo": "codecase",
+      "title": "CodeCase",
+      "description": "Hub de exercícios de programação para praticar e encontrar desafios por dificuldade, stack ou tags.",
+      "problem": "Reunir desafios de programação em um só lugar, com filtros que facilitem escolher o que resolver.",
+      "features": [
+        "Exploração de exercícios com filtros por dificuldade, stack e tags",
+        "Exercícios com descrição, tecnologias relacionadas, tags, imagens e arquivos",
+        "Backend Node.js com PostgreSQL e sessões",
+        "Deploy em Vercel"
+      ],
+      "stack": ["Node.js", "PostgreSQL", "JavaScript", "Vercel"],
+      "role": "Projeto autoral: backend, front-end e deploy.",
+      "url": "https://github.com/dev-kauams/codecase",
+      "demo": "https://codecase-dev.vercel.app",
+      "featured": true
     },
     {
-      "id": 3,
-      "name": "cli-dev-toolkit",
-      "full_name": "dev-kauams/cli-dev-toolkit",
-      "html_url": "https://github.com/dev-kauams",
-      "homepage": null,
-      "description": "Coleção de utilitários CLI em Node.js para automação de boilerplate e diagnósticos.",
-      "language": "JavaScript",
-      "stargazers_count": 7,
-      "forks_count": 0,
-      "topics": ["cli", "nodejs", "automation", "linux"],
-      "updated_at": "2026-01-25T09:15:00Z"
+      "repo": "gurus-learn",
+      "title": "Guru's Learn",
+      "description": "Portal educacional para gestão de turmas, aulas, atividades e presença escolar, com controle de acesso por perfil.",
+      "problem": "Organizar o dia a dia de uma escola — turmas, aulas, chamada e entregas — com permissões diferentes para aluno, professor e gestão.",
+      "features": [
+        "Autenticação por sessão com três perfis: Aluno, Professor e Gestão",
+        "Gestão de turmas, aulas, presença e atividades com prazo de entrega",
+        "Gurupos: grupos de estudo com código de acesso único",
+        "Dashboard com estatísticas e middlewares de acesso por rota"
+      ],
+      "stack": ["Node.js", "Express", "MySQL", "HTML", "CSS", "JavaScript"],
+      "role": "Projeto autoral: backend, banco de dados e interface.",
+      "url": "https://github.com/dev-kauams/gurus-learn",
+      "demo": null,
+      "featured": false
+    },
+    {
+      "repo": "pokemon-draft",
+      "title": "Pokémon Draft",
+      "description": "Plataforma multiplayer privada de Pokémon Draft: leilões com moedas fictícias, equipes com presets competitivos e batalhas Singles 6v6.",
+      "problem": "Criar um draft de Pokémon jogável entre amigos, com regras claras de leilão e Batalhas resolvidas por um simulador confiável.",
+      "features": [
+        "Leilão de Pokémon com moedas fictícias",
+        "Montagem de equipe com presets competitivos",
+        "Batalhas Singles 6v6 sobre o simulador do Pokémon Showdown",
+        "Monólito modular com Prisma, pnpm workspaces e contratos entre módulos"
+      ],
+      "stack": ["TypeScript", "Node.js", "Prisma", "pnpm workspaces", "PostgreSQL"],
+      "role": "Projeto autoral: especificação de produto e arquitetura do monólito modular.",
+      "url": "https://github.com/dev-kauams/pokemon-draft",
+      "demo": null,
+      "featured": false
+    },
+    {
+      "repo": "frontend_studies",
+      "title": "Front-End Studies",
+      "description": "Trilha de estudos diários de front-end organizada em módulos: fundamentos, lógica, ecossistema React, batalhas e projetos de produção.",
+      "problem": "Dar continuidade à prática diária de front-end com um roteiro que vai do HTML semântico a projeto em produção.",
+      "features": [
+        "Cinco módulos: foundations, logic-core, react-ecosystem, battlegrounds e production-projects",
+        "Exercícios e notas de estudo versionados no GitHub",
+        "Roadmap visual em Mermaid com o caminho de evolução"
+      ],
+      "stack": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"],
+      "role": "Projeto autoral: curadoria de estudos e exercícios.",
+      "url": "https://github.com/dev-kauams/frontend_studies",
+      "demo": null,
+      "featured": false
+    },
+    {
+      "repo": "noema",
+      "title": "Noema",
+      "description": "Sistema de pensamento e memória digital: anotações por capítulos e espaços, modo Zen, exportação em PDF/TXT/JSON e sincronização opcional via Firebase.",
+      "problem": "Guardar e recuperar anotações com organização real — capítulos, espaços e filtros — sem depender de servidor ou conta.",
+      "features": [
+        "Anotações com capítulos e espaços (Escola, Trabalho, Pessoal)",
+        "Exportação em PDF, TXT e JSON preservando a formatação",
+        "Paleta de comandos, modo Zen e fundo de seda animado",
+        "Sincronização opcional com Firebase (Google ou e-mail) e base para APK via Capacitor",
+        "Build em arquivo único, testes e Playwright"
+      ],
+      "stack": ["JavaScript", "Firebase", "Capacitor", "Playwright"],
+      "role": "Projeto autoral: design system, features e documentação com o código literal de cada arquivo.",
+      "url": "https://github.com/dev-kauams/noema",
+      "demo": null,
+      "featured": false
     }
   ]
 }

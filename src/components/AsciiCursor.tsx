@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const POOL_SIZE = 16;
+const POOL_SIZE = 12;
+/** Distância mínima (px) e intervalo (ms) entre partículas — evita excesso de ruído. */
+const PARTICLE_MIN_DISTANCE = 34;
+const PARTICLE_MIN_INTERVAL = 60;
 const PARTICLE_CHARS = ['·', ':', '+'];
 const INTERACTIVE_SELECTOR =
   'a, button, [role="button"], [data-interactive="true"], input, textarea, select';
@@ -95,7 +98,7 @@ export function AsciiCursor() {
       const dy = event.clientY - lastPosRef.current.y;
       const dist = Math.hypot(dx, dy);
 
-      if (dist > 22 && now - lastPosRef.current.time > 26) {
+      if (dist > PARTICLE_MIN_DISTANCE && now - lastPosRef.current.time > PARTICLE_MIN_INTERVAL) {
         spawnParticle(event.clientX, event.clientY);
         lastPosRef.current = { x: event.clientX, y: event.clientY, time: now };
       }
@@ -112,6 +115,7 @@ export function AsciiCursor() {
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
+      gsap.killTweensOf([cursorEl, ...particleRefs.current.filter(Boolean)]);
     };
   }, [enabled]);
 

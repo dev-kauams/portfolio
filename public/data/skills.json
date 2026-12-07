@@ -3,28 +3,33 @@
     {
       "category": "Frontend",
       "items": [
-        { "name": "React / Next.js", "level": 92 },
-        { "name": "TypeScript", "level": 90 },
-        { "name": "Tailwind CSS / CSS3", "level": 94 },
-        { "name": "GSAP / Canvas / UI Motion", "level": 84 }
+        { "name": "React", "detail": "hooks, composição e estado" },
+        { "name": "TypeScript", "detail": "modo strict, tipos e modelagem de dados" },
+        { "name": "JavaScript", "detail": "ES modules, DOM e async" },
+        { "name": "CSS / UI Engineering", "detail": "layout, tokens e responsividade" },
+        { "name": "Tailwind CSS", "detail": "design system com variáveis CSS" },
+        { "name": "GSAP", "detail": "timelines, contextos e microinterações" },
+        { "name": "Canvas 2D", "detail": "render de fundo e conversão pixel-to-ASCII" }
       ]
     },
     {
       "category": "Backend",
       "items": [
-        { "name": "Node.js / Express / Fastify", "level": 85 },
-        { "name": "PostgreSQL / SQL", "level": 80 },
-        { "name": "REST APIs & Auth (JWT/OAuth)", "level": 86 },
-        { "name": "Docker / Linux CLI", "level": 78 }
+        { "name": "Node.js", "detail": "servidores, módulos e tooling" },
+        { "name": "APIs REST", "detail": "rotas, payloads e status" },
+        { "name": "SQL", "detail": "consultas e modelagem relacional" },
+        { "name": "Autenticação", "detail": "JWT, OAuth e sessões" }
       ]
     },
     {
       "category": "Ferramentas",
       "items": [
-        { "name": "Git / GitHub Actions", "level": 90 },
-        { "name": "Vite / Webpack", "level": 88 },
-        { "name": "Figma / Design Systems", "level": 80 },
-        { "name": "Vitest / Testing Library", "level": 76 }
+        { "name": "Git / GitHub", "detail": "workflow, branches e pull requests" },
+        { "name": "GitHub Actions", "detail": "CI e publicação" },
+        { "name": "Linux CLI", "detail": "shell, permissões e diagnóstico" },
+        { "name": "Vite", "detail": "dev server, build e code-splitting" },
+        { "name": "Figma", "detail": "estrutura visual e handoff" },
+        { "name": "Docker", "detail": "ambientes e build de imagem" }
       ]
     }
   ]

@@ -1,4 +1,9 @@
-import type { GithubProfile, GithubRepo, ProjectFilesData, SkillGroup } from '../types/terminal';
+import type {
+  CuratedProject,
+  GithubProfile,
+  ProjectFilesData,
+  SkillGroup,
+} from '../types/terminal';
 
 export interface ProjectFileProgress {
   path: string;
@@ -37,7 +42,7 @@ export async function loadProjectFiles(
 
   return {
     profile: raw.profile as GithubProfile,
-    repos: ((raw.projects as { repos: GithubRepo[] } | undefined)?.repos ?? []),
-    skills: ((raw.skills as { groups: SkillGroup[] } | undefined)?.groups ?? []),
+    projects: (raw.projects as { projects: CuratedProject[] } | undefined)?.projects ?? [],
+    skills: (raw.skills as { groups: SkillGroup[] } | undefined)?.groups ?? [],
   };
 }
